@@ -9,7 +9,8 @@ const sans = Geist({ subsets: ["latin"], variable: "--font-geist-sans", display:
 const mono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono", display: "swap" });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(profile.siteUrl.endsWith("/") ? profile.siteUrl : `${profile.siteUrl}/`),
+  // Origin only: Next adds the basePath (e.g. /portfolio-website) to image URLs itself.
+  metadataBase: new URL(new URL(profile.siteUrl).origin),
   title: `${profile.name} | ${profile.title}`,
   description: profile.metaDescription,
   authors: [{ name: profile.name, url: profile.links.linkedin }],
